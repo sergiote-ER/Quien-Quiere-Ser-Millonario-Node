@@ -1,0 +1,1239 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Quién Quiere Ser Millonario?</title>
+  <style>
+    :root {
+      --bg: #050b1f;
+      --bg-grad: radial-gradient(circle at top, #132968 0%, #050b1f 65%);
+      --panel: #0f1b3d;
+      --panel-2: #0a122a;
+      --border: #243b7a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: #fbbf24;
+      --blue: #2563eb;
+      --blue-hover: #3b82f6;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.22);
+      --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(15, 27, 61, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #0b1220;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .badge.admin {
+      background: #7c2d12;
+      color: #fed7aa;
+      border: 1px solid #c2410c;
+    }
+
+    .badge.concursante {
+      background: #0c4a6e;
+      color: #bae6fd;
+      border: 1px solid #0284c7;
+    }
+
+    .card {
+      background: rgba(15, 27, 61, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--gold-soft);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: var(--blue);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    button.ok {
+      background: var(--ok);
+    }
+
+    button.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1220;
+    }
+
+    button.danger {
+      background: var(--err);
+    }
+
+    button.sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    #toastContainer {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: grid;
+      gap: 8px;
+      z-index: 999;
+      max-width: 340px;
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: white;
+    }
+
+    .toast.ok {
+      background: #14532d;
+      border-color: #22c55e;
+    }
+
+    .toast.err {
+      background: #7f1d1d;
+      border-color: #ef4444;
+    }
+
+    .toast.info {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+    }
+
+    .auth-wrap {
+      max-width: 460px;
+      margin: 30px auto;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tabs button {
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .tabs button.active {
+      background: var(--gold);
+      color: #0b1220;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs button {
+      background: rgba(15, 27, 61, 0.8);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .nav-tabs button.active {
+      background: var(--blue);
+      color: white;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box {
+      display: grid;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-soft);
+    }
+
+    .lifelines {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .lifeline-btn {
+      background: linear-gradient(180deg, #1e3a8a, #0f172a);
+      border: 2px solid var(--gold);
+      color: var(--gold-soft);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+    }
+
+    .question-box {
+      background: linear-gradient(180deg, #132557, #0a1433);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .question-meta {
+      font-size: 12px;
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .question-text {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .answers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .answer-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #132557, #0c1738);
+      border: 2px solid #2b4aa3;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .answer-btn .letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--gold-soft);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .answer-btn.correct {
+      background: var(--ok-bg);
+      border-color: #22c55e;
+    }
+
+    .answer-btn.wrong {
+      background: var(--err-bg);
+      border-color: #ef4444;
+    }
+
+    .answer-btn.discarded {
+      opacity: 0.22;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+
+    .feedback-banner.ok {
+      border-color: #22c55e;
+      background: var(--ok-bg);
+      color: #dcfce7;
+    }
+
+    .feedback-banner.err {
+      border-color: #ef4444;
+      background: var(--err-bg);
+      color: #fee2e2;
+    }
+
+    .feedback-banner.info {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fef3c7;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .admin-ans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .admin-ans-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .admin-ans-item input[type="radio"] {
+      width: auto;
+      accent-color: #22c55e;
+    }
+
+    .admin-ans-item input[type="text"] {
+      border: none;
+      background: transparent;
+      padding: 4px;
+    }
+
+    .question-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .question-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ans-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .ans-chip {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #132044;
+      border: 1px solid #243b7a;
+      color: var(--muted);
+    }
+
+    .ans-chip.correct {
+      background: var(--ok-bg);
+      border-color: #22c55e;
+      color: #bbf7d0;
+      font-weight: 700;
+    }
+
+    .google-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">€</div>
+        <div>
+          <h1>¿Quién Quiere Ser Millonario?</h1>
+          <span>Concurso interactivo</span>
+        </div>
+      </div>
+      <div id="sesionInfo" class="user-pill hidden">
+        <span id="usuarioBadge" class="badge"></span>
+        <span id="usuarioNombreTop" style="font-size:14px; font-weight:600;"></span>
+        <button class="secondary sm" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <section id="authSection" class="auth-wrap">
+      <div class="card">
+        <div class="tabs">
+          <button id="tabLoginBtn" class="active" onclick="switchAuthTab('login')">Iniciar sesión</button>
+          <button id="tabRegBtn" onclick="switchAuthTab('registro')">Registrarse</button>
+        </div>
+
+        <form id="loginForm" class="stack" onsubmit="event.preventDefault(); login();">
+          <div>
+            <label for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" type="email" required placeholder="tu@email.com" />
+          </div>
+          <div>
+            <label for="loginPass">Contraseña</label>
+            <input id="loginPass" type="password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="gold">Entrar al concurso</button>
+        </form>
+
+        <form id="regForm" class="stack hidden" onsubmit="event.preventDefault(); registro();">
+          <div>
+            <label for="regNombre">Nombre</label>
+            <input id="regNombre" type="text" required placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label for="regEmail">Correo electrónico</label>
+            <input id="regEmail" type="email" required placeholder="jugador@qqsm.local" />
+          </div>
+          <div>
+            <label for="regPass">Contraseña</label>
+            <input id="regPass" type="password" required placeholder="Mínimo 4 caracteres" />
+          </div>
+          <button type="submit" class="ok">Crear cuenta y jugar</button>
+        </form>
+
+        <div class="google-box">
+          <div id="googleBtnContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <main id="vistaConcursante" class="hidden stack">
+      <nav class="nav-tabs">
+        <button id="navJuego" class="active" onclick="switchPlayerTab('juego')">🎮 Jugar</button>
+        <button id="navRanking" onclick="switchPlayerTab('ranking')">🏆 Ranking</button>
+        <button id="navPerfil" onclick="switchPlayerTab('perfil')">👤 Mi perfil</button>
+      </nav>
+
+      <section id="tabJuego" class="card">
+        <div class="game-stats">
+          <div class="stat-box">
+            <span class="stat-label">Premio acumulado</span>
+            <span id="gamePremio" class="stat-val">0 €</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Pregunta actual</span>
+            <span id="gameNumero" class="stat-val">1 / 10</span>
+          </div>
+          <div class="row">
+            <button id="btnSiguiente" class="gold sm" onclick="cargarPregunta(true)">Siguiente pregunta</button>
+            <button class="secondary sm" onclick="reiniciarPartida()">Nueva partida</button>
+            <button id="btnPlantarse" class="danger sm" onclick="plantarse()">Plantarse</button>
+          </div>
+        </div>
+
+        <div class="lifelines">
+          <button id="btnComodin50" class="lifeline-btn" onclick="usarComodin('50')">50 / 50</button>
+          <button id="btnComodinPublico" class="lifeline-btn" onclick="usarComodin('publico')">👥 Público</button>
+          <button id="btnComodinLlamada" class="lifeline-btn" onclick="usarComodin('llamada')">📞 Llamada</button>
+        </div>
+
+        <div class="question-box">
+          <div id="questionMeta" class="question-meta">Cargando partida...</div>
+          <p id="questionText" class="question-text">¿Estás listo para ganar el millón?</p>
+        </div>
+
+        <div id="answersGrid" class="answers-grid"></div>
+        <div id="gameFeedback" class="feedback-banner hidden"></div>
+      </section>
+
+      <section id="tabRanking" class="card hidden">
+        <div class="row" style="justify-content:space-between;">
+          <h2>🏆 Clasificación de concursantes</h2>
+          <button class="secondary sm" onclick="cargarRanking()">Actualizar</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Posición</th>
+              <th>Jugador</th>
+              <th>Premio acumulado</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </section>
+
+      <section id="tabPerfil" class="card hidden" style="max-width:560px;">
+        <h2>👤 Mi perfil</h2>
+        <div class="stack">
+          <div><label>Nombre</label><input id="perfilNombre" /></div>
+          <div><label>Premio acumulado</label><input id="perfilPremio" disabled /></div>
+          <div class="row">
+            <button class="ok" onclick="guardarPerfil()">Guardar cambios</button>
+            <button class="danger secondary" onclick="borrarPerfil()">Eliminar mi cuenta</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="vistaAdmin" class="hidden stack">
+      <nav class="nav-tabs">
+        <button id="navAdminPreguntas" class="active" onclick="switchAdminTab('preguntas')">❓ Preguntas</button>
+        <button id="navAdminUsuarios" onclick="switchAdminTab('usuarios')">👥 Usuarios</button>
+      </nav>
+
+      <section id="tabAdminPreguntas" class="stack">
+        <div class="card">
+          <h2 id="formPreguntaTitulo">➕ Crear nueva pregunta</h2>
+          <form class="stack" onsubmit="event.preventDefault(); guardarPreguntaAdmin();">
+            <input id="pregEditId" type="hidden" />
+            <div>
+              <label for="pregEnunciado">Enunciado de la pregunta</label>
+              <textarea id="pregEnunciado" rows="2" required></textarea>
+            </div>
+            <div class="grid-2">
+              <div><label for="pregCategoria">Categoría</label><input id="pregCategoria" value="Cultura General"
+                  required /></div>
+              <div><label for="pregDificultad">Dificultad (1 - 10)</label><input id="pregDificultad" type="number"
+                  value="1" min="1" max="10" required /></div>
+            </div>
+            <div>
+              <label>Posibles respuestas (marca la correcta)</label>
+              <div class="admin-ans-grid">
+                <div class="admin-ans-item"><input type="radio" name="respCorrecta" value="0" checked /><input
+                    id="respText0" type="text" placeholder="Opción A" required /></div>
+                <div class="admin-ans-item"><input type="radio" name="respCorrecta" value="1" /><input id="respText1"
+                    type="text" placeholder="Opción B" required /></div>
+                <div class="admin-ans-item"><input type="radio" name="respCorrecta" value="2" /><input id="respText2"
+                    type="text" placeholder="Opción C" required /></div>
+                <div class="admin-ans-item"><input type="radio" name="respCorrecta" value="3" /><input id="respText3"
+                    type="text" placeholder="Opción D" required /></div>
+              </div>
+            </div>
+            <div class="row">
+              <button type="submit" class="ok">Guardar pregunta</button>
+              <button type="button" class="secondary" onclick="limpiarFormPregunta()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:12px;">
+            <h2>📋 Listado de preguntas</h2>
+            <button class="secondary sm" onclick="cargarPreguntasAdmin()">Actualizar listado</button>
+          </div>
+          <div id="adminPreguntasList" class="stack"></div>
+        </div>
+      </section>
+
+      <section id="tabAdminUsuarios" class="card hidden">
+        <div class="row" style="justify-content:space-between;">
+          <h2>👥 Gestión de usuarios</h2>
+          <button class="secondary sm" onclick="cargarUsuariosAdmin()">Actualizar</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Premio</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsuariosBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer"></div>
+  <script src="/config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    const API_BASE = "/api";
+    const GAME_PREFIX = "/usuarios";
+    const PARTIDA_STORAGE_KEY = "qqsm_partida_activa";
+    const TOTAL_RONDAS = 10;
+    const PREGUNTAS_POR_DIFICULTAD = 10;
+    const PREMIOS_ESCALA = [1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 1000000];
+
+    let sesion = { token: "", uid: null, rol: "concursante", usuario: null };
+    let preguntaActual = null;
+    let rondaActual = 1;
+    let respuestaBloqueada = false;
+    let partidaTerminada = false;
+    let usadasPorDificultad = {};
+    let comodinesUsados = { 50: false, publico: false, llamada: false };
+    let premioPartida = 0;
+    let premioTotalUsuario = 0;
+
+    function toast(msg, type = "info") {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function parseJwt(token) {
+      try {
+        const parte = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+        return JSON.parse(atob(parte));
+      } catch {
+        return null;
+      }
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (sesion.token) {
+        headers["Authorization"] = "Bearer " + sesion.token;
+        headers["x-token"] = sesion.token;
+      }
+      const res = await fetch(API_BASE + path, { ...options, headers });
+      const raw = await res.text();
+      let body;
+      try { body = JSON.parse(raw); } catch { body = raw; }
+      if (!res.ok) throw new Error((body && (body.msg || body.error)) || ("Error " + res.status));
+      return body;
+    }
+
+    function actualizarMarcadorPremio() {
+      document.getElementById("gamePremio").textContent = premioTotalUsuario + " € (bote: " + premioPartida + " €)";
+      document.getElementById("perfilPremio").value = premioTotalUsuario + " €";
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("tabLoginBtn").classList.toggle("active", tab === "login");
+      document.getElementById("tabRegBtn").classList.toggle("active", tab === "registro");
+      document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
+      document.getElementById("regForm").classList.toggle("hidden", tab !== "registro");
+    }
+
+    function switchPlayerTab(tab) {
+      ["juego", "ranking", "perfil"].forEach(t => {
+        document.getElementById("nav" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "ranking") cargarRanking();
+      if (tab === "perfil") cargarPerfil();
+    }
+
+    function switchAdminTab(tab) {
+      ["preguntas", "usuarios"].forEach(t => {
+        document.getElementById("navAdmin" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById("tabAdmin" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "preguntas") cargarPreguntasAdmin();
+      if (tab === "usuarios") cargarUsuariosAdmin();
+    }
+
+    function aplicarSesion() {
+      const token = localStorage.getItem("qqsm_token") || "";
+      const payload = token ? parseJwt(token) : null;
+      const logged = Boolean(token && payload);
+
+      document.getElementById("authSection").classList.toggle("hidden", logged);
+      document.getElementById("sesionInfo").classList.toggle("hidden", !logged);
+      document.getElementById("vistaAdmin").classList.add("hidden");
+      document.getElementById("vistaConcursante").classList.add("hidden");
+      if (!logged) return;
+
+      const rol = sesion.usuario?.rol || (Array.isArray(payload.roles) ? payload.roles[0] : payload.rol) || "concursante";
+      sesion = { token, uid: payload.uid || sesion.usuario?.id_usuario, rol, usuario: sesion.usuario };
+
+      document.getElementById("usuarioBadge").textContent = rol;
+      document.getElementById("usuarioBadge").className = "badge " + (rol === "admin" ? "admin" : "concursante");
+      document.getElementById("usuarioNombreTop").textContent = sesion.usuario?.nombre || sesion.usuario?.email || "";
+
+      if (rol === "admin") {
+        document.getElementById("vistaAdmin").classList.remove("hidden");
+        cargarPreguntasAdmin();
+      } else {
+        document.getElementById("vistaConcursante").classList.remove("hidden");
+        cargarPerfil();
+        if (!restaurarPartidaGuardada()) cargarPregunta(false);
+      }
+    }
+
+    async function login() {
+      try {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPass").value;
+        const data = await apiFetch("/login", { method: "POST", body: JSON.stringify({ email, password }) });
+        localStorage.setItem("qqsm_token", data.token);
+        sesion.usuario = data.usuario || null;
+        aplicarSesion();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function registro() {
+      try {
+        const nombre = document.getElementById("regNombre").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPass").value;
+        const data = await apiFetch("/registro", { method: "POST", body: JSON.stringify({ nombre, email, password }) });
+        localStorage.setItem("qqsm_token", data.token);
+        sesion.usuario = data.usuario || null;
+        aplicarSesion();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function handleGoogleCredential(response) {
+      try {
+        const data = await apiFetch("/google", {
+          method: "POST",
+          body: JSON.stringify({ idToken: response.credential }),
+        });
+        localStorage.setItem("qqsm_token", data.token);
+        sesion.usuario = data.usuario || null;
+        toast("Sesión iniciada con Google", "ok");
+        aplicarSesion();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    function initGoogleSignIn() {
+      const clientId = window.APP_CONFIG?.GOOGLE_CLIENT_ID;
+      if (!clientId || !window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: handleGoogleCredential,
+      });
+      window.google.accounts.id.renderButton(
+        document.getElementById("googleBtnContainer"),
+        { theme: "filled_blue", size: "large", text: "signin_with" }
+      );
+    }
+
+    function logout() {
+      localStorage.removeItem("qqsm_token");
+      localStorage.removeItem(PARTIDA_STORAGE_KEY);
+      sesion = { token: "", uid: null, rol: "concursante", usuario: null };
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
+      aplicarSesion();
+    }
+
+    async function cargarPerfil() {
+      try {
+        const u = await apiFetch("/" + sesion.uid);
+        premioTotalUsuario = Number(u.premio_acumulado ?? 0) || 0;
+        document.getElementById("perfilNombre").value = u.nombre || "";
+        document.getElementById("usuarioNombreTop").textContent = u.nombre || u.email || "";
+        actualizarMarcadorPremio();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function guardarPerfil() {
+      try {
+        const nombre = document.getElementById("perfilNombre").value.trim();
+        await apiFetch("/" + sesion.uid, { method: "PUT", body: JSON.stringify({ nombre }) });
+        toast("Perfil actualizado", "ok");
+        cargarPerfil();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function borrarPerfil() {
+      if (!confirm("¿Seguro que quieres eliminar tu cuenta?")) return;
+      try { await apiFetch("/" + sesion.uid, { method: "DELETE" }); logout(); } catch (err) { toast(err.message, "err"); }
+    }
+
+    function mostrarFeedback(texto, tipo = "info") {
+      const box = document.getElementById("gameFeedback");
+      box.textContent = texto;
+      box.className = "feedback-banner " + tipo;
+      box.classList.remove("hidden");
+    }
+
+    function sincronizarControlesPartida() {
+      document.getElementById("btnSiguiente").disabled = partidaTerminada || !respuestaBloqueada;
+      document.getElementById("btnPlantarse").disabled = partidaTerminada || premioPartida <= 0;
+      document.getElementById("btnComodin50").disabled = partidaTerminada || respuestaBloqueada || Boolean(comodinesUsados["50"]);
+      document.getElementById("btnComodinPublico").disabled = partidaTerminada || respuestaBloqueada || Boolean(comodinesUsados["publico"]);
+      document.getElementById("btnComodinLlamada").disabled = partidaTerminada || respuestaBloqueada || Boolean(comodinesUsados["llamada"]);
+      actualizarMarcadorPremio();
+    }
+
+    function guardarEstadoPartida() {
+      if (!sesion.uid) return;
+      localStorage.setItem(PARTIDA_STORAGE_KEY, JSON.stringify({
+        uid: sesion.uid, rondaActual, usadasPorDificultad, preguntaActual,
+        respuestaBloqueada, partidaTerminada, comodinesUsados, premioPartida,
+      }));
+    }
+
+    function restaurarPartidaGuardada() {
+      try {
+        const estado = JSON.parse(localStorage.getItem(PARTIDA_STORAGE_KEY) || "null");
+        if (!estado || String(estado.uid) !== String(sesion.uid) || !estado.preguntaActual) return false;
+        rondaActual = estado.rondaActual || 1;
+        usadasPorDificultad = estado.usadasPorDificultad || {};
+        preguntaActual = estado.preguntaActual;
+        respuestaBloqueada = Boolean(estado.respuestaBloqueada);
+        partidaTerminada = Boolean(estado.partidaTerminada);
+        premioPartida = Number(estado.premioPartida) || 0;
+        comodinesUsados = {
+          50: Boolean(estado.comodinesUsados?.["50"]),
+          publico: Boolean(estado.comodinesUsados?.["publico"]),
+          llamada: Boolean(estado.comodinesUsados?.["llamada"]),
+        };
+
+        document.getElementById("gameNumero").textContent = rondaActual + " / " + TOTAL_RONDAS;
+        const premioRonda = PREMIOS_ESCALA[rondaActual - 1] || 1000;
+        document.getElementById("questionMeta").textContent =
+          "Ronda " + rondaActual + "/" + TOTAL_RONDAS + " · " + (preguntaActual.categoria || "General") + " · Vale " + premioRonda + " €";
+        document.getElementById("questionText").textContent = preguntaActual.enunciado;
+
+        const letras = ["A", "B", "C", "D"];
+        const respuestas = preguntaActual.respuestasMostradas || preguntaActual.respuestas || [];
+        document.getElementById("answersGrid").innerHTML = respuestas.map((r, idx) =>
+          '<button class="answer-btn" data-id="' + r.id_respuesta + '" ' + (respuestaBloqueada || partidaTerminada ? "disabled" : "") + ' onclick="responder(' + preguntaActual.id_pregunta + ', ' + r.id_respuesta + ', this)">' +
+          '<span class="letter">' + (letras[idx] || idx + 1) + '</span><span>' + (r.descripcion || r.texto) + '</span>' +
+          '</button>'
+        ).join("");
+
+        sincronizarControlesPartida();
+        if (partidaTerminada) mostrarFeedback("Partida finalizada. Pulsa 'Nueva partida' para jugar otra vez.", "err");
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function reiniciarPartida() {
+      rondaActual = 1;
+      usadasPorDificultad = {};
+      respuestaBloqueada = false;
+      partidaTerminada = false;
+      premioPartida = 0;
+      comodinesUsados = { 50: false, publico: false, llamada: false };
+      localStorage.removeItem(PARTIDA_STORAGE_KEY);
+      sincronizarControlesPartida();
+      cargarPregunta(false);
+    }
+
+    function barajarArray(arr) {
+      const copia = [...arr];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function elegirIdPreguntaParaRonda(dificultad) {
+      const base = (dificultad - 1) * PREGUNTAS_POR_DIFICULTAD;
+      const candidatos = Array.from({ length: PREGUNTAS_POR_DIFICULTAD }, (_, i) => base + i + 1);
+      const usadas = new Set(usadasPorDificultad[dificultad] || []);
+      const pool = candidatos.filter(id => !usadas.has(id));
+      const source = pool.length ? pool : candidatos;
+      const elegido = source[Math.floor(Math.random() * source.length)];
+      usadasPorDificultad[dificultad] = [...usadas, elegido];
+      return elegido;
+    }
+
+    async function cargarPregunta(incrementar = false) {
+      if (incrementar && (partidaTerminada || !respuestaBloqueada)) return;
+      if (incrementar && rondaActual >= TOTAL_RONDAS) {
+        partidaTerminada = true;
+        sincronizarControlesPartida();
+        guardarEstadoPartida();
+        mostrarFeedback("Has completado las 10 rondas.", "ok");
+        return;
+      }
+      if (incrementar) rondaActual++;
+
+      respuestaBloqueada = false;
+      sincronizarControlesPartida();
+      document.getElementById("gameFeedback").classList.add("hidden");
+      document.getElementById("gameNumero").textContent = rondaActual + " / " + TOTAL_RONDAS;
+
+      const idPregunta = elegirIdPreguntaParaRonda(rondaActual);
+      try {
+        const p = await apiFetch(GAME_PREFIX + "/pregunta?id_pregunta=" + idPregunta);
+        const respuestasMezcladas = barajarArray(p.respuestas || []);
+        preguntaActual = { ...p, respuestasMostradas: respuestasMezcladas };
+        const premioRonda = PREMIOS_ESCALA[rondaActual - 1] || 1000;
+        document.getElementById("questionMeta").textContent =
+          "Ronda " + rondaActual + "/" + TOTAL_RONDAS + " · " + (p.categoria || "General") + " · Vale " + premioRonda + " €";
+        document.getElementById("questionText").textContent = p.enunciado;
+        const letras = ["A", "B", "C", "D"];
+        document.getElementById("answersGrid").innerHTML = respuestasMezcladas.map((r, idx) =>
+          '<button class="answer-btn" data-id="' + r.id_respuesta + '" onclick="responder(' + p.id_pregunta + ', ' + r.id_respuesta + ', this)">' +
+          '<span class="letter">' + (letras[idx] || idx + 1) + '</span><span>' + (r.descripcion || r.texto) + '</span>' +
+          '</button>'
+        ).join("");
+        guardarEstadoPartida();
+      } catch (err) {
+        document.getElementById("questionText").textContent = err.message;
+      }
+    }
+
+    async function responder(id_pregunta, id_respuesta, btnEl) {
+      if (respuestaBloqueada || partidaTerminada) return;
+      respuestaBloqueada = true;
+      try {
+        const r = await apiFetch(GAME_PREFIX + "/responder", {
+          method: "POST",
+          body: JSON.stringify({ id_pregunta, id_respuesta }),
+        });
+        document.querySelectorAll(".answer-btn").forEach(b => b.disabled = true);
+        if (r.correcta) {
+          btnEl.classList.add("correct");
+          premioPartida += PREMIOS_ESCALA[rondaActual - 1] || 0;
+          if (rondaActual >= TOTAL_RONDAS) {
+            partidaTerminada = true;
+            mostrarFeedback("¡Has ganado el concurso!", "ok");
+          } else {
+            mostrarFeedback("¡Correcta! Pulsa 'Siguiente pregunta' o 'Plantarse'.", "ok");
+          }
+        } else {
+          btnEl.classList.add("wrong");
+          partidaTerminada = true;
+          premioPartida = 0;
+          mostrarFeedback("Respuesta incorrecta. Partida terminada.", "err");
+        }
+        sincronizarControlesPartida();
+        guardarEstadoPartida();
+      } catch (err) {
+        respuestaBloqueada = false;
+        toast(err.message, "err");
+      }
+    }
+
+    async function usarComodin(tipo) {
+      if (partidaTerminada || respuestaBloqueada || !preguntaActual) return;
+      try {
+        const r = await apiFetch(GAME_PREFIX + "/comodin/" + tipo, {
+          method: "POST",
+          body: JSON.stringify({ id_pregunta: preguntaActual.id_pregunta }),
+        });
+        if (tipo === "50") {
+          const validIds = new Set((r.opciones || []).map(o => String(o.id_respuesta)));
+          document.querySelectorAll(".answer-btn").forEach(btn => {
+            if (!validIds.has(String(btn.dataset.id))) btn.classList.add("discarded");
+          });
+          comodinesUsados["50"] = true;
+          mostrarFeedback("Comodín 50/50 aplicado.", "info");
+        } else if (tipo === "publico") {
+          comodinesUsados["publico"] = true;
+          mostrarFeedback("El público opina que la respuesta es: \"" + (r.sugerencia?.texto || "") + "\"", "info");
+        } else if (tipo === "llamada") {
+          comodinesUsados["llamada"] = true;
+          mostrarFeedback(r.mensaje || "Comodín de llamada aplicado.", "info");
+        }
+        sincronizarControlesPartida();
+        guardarEstadoPartida();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function plantarse() {
+      if (partidaTerminada || premioPartida <= 0) return;
+      try {
+        const r = await apiFetch(GAME_PREFIX + "/plantar", {
+          method: "POST",
+          body: JSON.stringify({ premio: premioPartida }),
+        });
+        partidaTerminada = true;
+        respuestaBloqueada = true;
+        premioPartida = 0;
+        premioTotalUsuario = Number(r.premio_acumulado ?? premioTotalUsuario) || premioTotalUsuario;
+        document.querySelectorAll(".answer-btn").forEach(b => b.disabled = true);
+        sincronizarControlesPartida();
+        localStorage.removeItem(PARTIDA_STORAGE_KEY);
+        mostrarFeedback(r.msg || ("Te has plantado con " + premioTotalUsuario + " €"), "info");
+        await cargarPerfil();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function cargarRanking() {
+      try {
+        const rows = await apiFetch(GAME_PREFIX + "/ranking?limite=10");
+        document.getElementById("rankingBody").innerHTML = (Array.isArray(rows) ? rows : [])
+          .map((u, i) => "<tr><td><strong>#" + (i + 1) + "</strong></td><td>" + u.nombre + "</td><td>" + (u.premio_acumulado ?? 0) + " €</td></tr>")
+          .join("");
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    function limpiarFormPregunta() {
+      document.getElementById("pregEditId").value = "";
+      document.getElementById("formPreguntaTitulo").textContent = "➕ Crear nueva pregunta";
+      document.getElementById("pregEnunciado").value = "";
+      document.getElementById("pregCategoria").value = "Cultura General";
+      document.getElementById("pregDificultad").value = 1;
+      for (let i = 0; i < 4; i++) document.getElementById("respText" + i).value = "";
+      document.querySelector('input[name="respCorrecta"][value="0"]').checked = true;
+    }
+
+    function editarPreguntaAdmin(p) {
+      document.getElementById("pregEditId").value = p.id_pregunta;
+      document.getElementById("formPreguntaTitulo").textContent = "✏️ Editando pregunta #" + p.id_pregunta;
+      document.getElementById("pregEnunciado").value = p.enunciado || "";
+      document.getElementById("pregCategoria").value = p.categoria || "Cultura General";
+      document.getElementById("pregDificultad").value = p.dificultad || 1;
+      const resps = Array.isArray(p.respuestas) ? p.respuestas : [];
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("respText" + i).value = resps[i] ? (resps[i].descripcion || resps[i].texto || "") : "";
+        if (resps[i] && resps[i].es_correcta) document.querySelector('input[name="respCorrecta"][value="' + i + '"]').checked = true;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function guardarPreguntaAdmin() {
+      const id = document.getElementById("pregEditId").value;
+      const correctaIdx = Number(document.querySelector('input[name="respCorrecta"]:checked').value);
+      const respuestas = [0, 1, 2, 3].map(i => ({
+        descripcion: document.getElementById("respText" + i).value.trim(),
+        texto: document.getElementById("respText" + i).value.trim(),
+        es_correcta: i === correctaIdx,
+      }));
+      const payload = {
+        enunciado: document.getElementById("pregEnunciado").value.trim(),
+        categoria: document.getElementById("pregCategoria").value.trim(),
+        dificultad: Number(document.getElementById("pregDificultad").value) || 1,
+        respuestas,
+      };
+      try {
+        if (id) {
+          await apiFetch("/admin/preguntas/" + id, { method: "PUT", body: JSON.stringify(payload) });
+          toast("Pregunta actualizada", "ok");
+        } else {
+          await apiFetch("/admin/preguntas", { method: "POST", body: JSON.stringify(payload) });
+          toast("Pregunta creada", "ok");
+        }
+        limpiarFormPregunta();
+        cargarPreguntasAdmin();
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function cargarPreguntasAdmin() {
+      try {
+        const rows = await apiFetch("/admin/preguntas");
+        const list = document.getElementById("adminPreguntasList");
+        if (!Array.isArray(rows) || rows.length === 0) {
+          list.innerHTML = "<p style='color:var(--muted)'>No hay preguntas registradas.</p>";
+          return;
+        }
+        list.innerHTML = rows.map(p => {
+          const resps = Array.isArray(p.respuestas) ? p.respuestas : [];
+          const respsHtml = resps.length
+            ? "<div class='ans-chips'>" + resps.map(r => "<div class='ans-chip " + (r.es_correcta ? "correct" : "") + "'>" + (r.es_correcta ? "✔ " : "") + (r.descripcion || r.texto) + "</div>").join("") + "</div>"
+            : "";
+          return "<div class='question-item'><div class='question-item-header'><div><span class='badge concursante'>#" + p.id_pregunta + " · Dif. " + p.dificultad + "</span> <strong>" + p.enunciado + "</strong></div><div class='row'><button class='secondary sm' onclick='editarPreguntaAdmin(" + JSON.stringify(p).replace(/'/g, "&apos;") + ")'>Editar</button><button class='danger sm' onclick='borrarPreguntaAdmin(" + p.id_pregunta + ")'>Borrar</button></div></div>" + respsHtml + "</div>";
+        }).join("");
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function borrarPreguntaAdmin(id) {
+      if (!confirm("¿Borrar la pregunta #" + id + "?")) return;
+      try { await apiFetch("/admin/preguntas/" + id, { method: "DELETE" }); toast("Pregunta eliminada", "ok"); cargarPreguntasAdmin(); } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function cargarUsuariosAdmin() {
+      try {
+        const rows = await apiFetch("/admin/usuarios");
+        document.getElementById("adminUsuariosBody").innerHTML = (Array.isArray(rows) ? rows : [])
+          .map(u => "<tr><td>" + u.id_usuario + "</td><td>" + u.nombre + "</td><td>" + u.email + "</td><td>" + u.rol + "</td><td>" + (u.premio_acumulado ?? 0) + " €</td><td><button class='danger sm' onclick='borrarUsuarioAdmin(" + u.id_usuario + ")'>Borrar</button></td></tr>")
+          .join("");
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function borrarUsuarioAdmin(id) {
+      if (!confirm("¿Borrar al usuario #" + id + "?")) return;
+      try { await apiFetch("/admin/usuarios/" + id, { method: "DELETE" }); toast("Usuario eliminado", "ok"); cargarUsuariosAdmin(); } catch (err) { toast(err.message, "err"); }
+    }
+
+    window.addEventListener("load", () => setTimeout(initGoogleSignIn, 300));
+    aplicarSesion();
+  </script>
+</body>
+
+</html>
